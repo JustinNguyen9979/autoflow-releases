@@ -1,11 +1,11 @@
 {
-  "version": "2026.12.10001",
-  "notes": "AutoFlow 2026.12.10-01",
-  "pub_date": "2026-12-10T04:53:38.748Z",
+  "version": "2026.12.10002",
+  "notes": "AutoFlow 2026.12.10-02",
+  "pub_date": "2026-12-10T08:37:40.725Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbE1PMTlmYm5pOW45UTgyTmJLL3lRWjQ5b2FOQUZieEZPVVhacGFjTW1teHV3eVZJODNBWWdLbTRlZFhsUzFtZjl0a3dGYmRJWjB6NkZibGJ2R01UeS83aUtjYzdOcWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODc4NDEyCWZpbGU6QXV0b0Zsb3cuYXBwLnRhci5negl2ZXJzaW9uOjIwMjYuMTIuMTAwMDEKQzBuRGRELzF6WUZIZzR1MjNxZ2o4R1pUOFdKc21JRmpZZ3lDS0pvK1dyMExpcld5ZVBzc1RMMmM1NzQwNXRWSjBqZEtnbEFyYXFrVmhVSDljc1lPQXc9PQo=",
-      "url": "https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-arm64-2026.12.10-01/AutoFlow-2026.12.10-01-macos-arm64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbE1PMTlmYm5pOXA5RXg5STJtUnBPQnRrcjQ2aElJVmE3U1I2cUxSRmdlYzQ2WlA3T2lmSlQyYWJ2V2tLMkRwSjhodC91TW1SQUlYdmpuNDlmdmd2TThiNzBxSVlVQVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODkxODUzCWZpbGU6QXV0b0Zsb3cuYXBwLnRhci5negl2ZXJzaW9uOjIwMjYuMTIuMTAwMDIKdGdqdk5mNHNZNWUwSHd2TDJqa2F5QU1zbXJKZ2IrQkJsVXdxN3JwbU84TndwZVV1R3ZFYlpyOFozK0o4R1dWTldYUGdjRFdlbDVqOTlNZVp3SU00QXc9PQo=",
+      "url": "https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-arm64-2026.12.10-02/AutoFlow-2026.12.10-02-macos-arm64.app.tar.gz"
     }
   }
 }
