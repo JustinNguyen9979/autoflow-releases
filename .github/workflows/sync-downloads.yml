@@ -1,14 +1,14 @@
 name: Sync latest DMG download page
 on:
+  release:
+    types: [published]
   push:
     branches: [main]
+    # The publisher advances the feed only after validating uploaded assets.
+    # This event also closes the race if release.published precedes the feed.
     paths:
       - 'macos-arm64/latest.json'
       - 'macos-x86_64/latest.json'
-      - '.github/workflows/sync-downloads.yml'
-  workflow_dispatch:
-  schedule:
-    - cron: '17,47 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -16,7 +16,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    if: github.repository == 'JustinNguyen9979/autoflow-releases' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'JustinNguyen9979/autoflow-releases' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'release' &&
+        github.event.release.draft == false &&
+        github.event.release.prerelease == false &&
+        (startsWith(github.event.release.tag_name, 'macos-arm64-') ||
+         startsWith(github.event.release.tag_name, 'macos-x86_64-'))))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
