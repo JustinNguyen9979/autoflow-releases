@@ -1,0 +1,169 @@
+name: Sync latest DMG download page
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'macos-arm64/latest.json'
+      - 'macos-x86_64/latest.json'
+      - '.github/workflows/sync-downloads.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: sync-dmg-download-page
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'JustinNguyen9979/autoflow-releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read current architecture feeds and sync README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          function formatReleaseVersion(date,sequence){
+            if(!/^\d{4}\.\d{2}\.\d{2}$/.test(date)||!Number.isInteger(sequence)||sequence<0||sequence>999)throw Error("Invalid release version");
+            const [year,month,day]=date.split(".").map(Number);
+            const midnight=new Date(Date.UTC(year,month-1,day));
+            if(midnight.getUTCFullYear()!==year||midnight.getUTCMonth()+1!==month||midnight.getUTCDate()!==day)throw Error("Invalid release date");
+            return {displayVersion:date+(sequence===0?"":"-"+String(sequence).padStart(2,"0")),semver:[year,month,day*1000+sequence].join(".")};
+          }
+          const archs=["arm64","x86_64"];
+          const platforms={arm64:"darwin-aarch64",x86_64:"darwin-x86_64"};
+          const repoPattern=/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/;
+          const displayPattern=/^(\d{4}\.\d{2}\.\d{2})(?:-(\d{2,3}))?$/;
+          
+          function parseInstallerFeed(repo,arch,manifest){
+            if(!repoPattern.test(repo)||repo.toLowerCase()==="justinnguyen9979/autoflow"||!archs.includes(arch))throw new Error("Invalid download channel");
+            const display=typeof manifest?.notes==="string"&&manifest.notes.startsWith("AutoFlow ")?manifest.notes.slice(9):"";
+            const match=displayPattern.exec(display);
+            if(!match)throw new Error("Invalid download version");
+            const version=formatReleaseVersion(match[1],Number(match[2]??0));
+            if(version.displayVersion!==display||version.semver!==manifest.version)throw new Error("Download feed version mismatch");
+            const channel="macos-"+arch,tag=channel+"-"+display;
+            const stem="AutoFlow-"+display+"-"+channel;
+            const base="https://github.com/"+repo+"/releases/download/"+tag+"/";
+            if(Object.keys(manifest.platforms??{}).length!==1||manifest.platforms?.[platforms[arch]]?.url!==base+stem+".app.tar.gz")throw new Error("Download feed URL mismatch");
+            return {arch,version:display,tag,filename:stem+".dmg",url:base+stem+".dmg"};
+          }
+          
+          function verifiedInstaller(candidate,release){
+            if(!release||release.draft!==false||release.prerelease!==false||release.tag_name!==candidate.tag)return null;
+            const assets=(Array.isArray(release.assets)?release.assets:[]).filter(asset=>asset.name===candidate.filename);
+            if(assets.length!==1)return null;
+            const asset=assets[0];
+            if(asset.state!=="uploaded"||asset.browser_download_url!==candidate.url||!Number.isSafeInteger(asset.size)||asset.size<=0)return null;
+            return {...candidate,size:asset.size};
+          }
+          
+          function renderDownloadPage(repo,entries){
+            if(!repoPattern.test(repo))throw new Error("Invalid download repository");
+            const cell=arch=>{
+              const item=entries[arch];
+              if(!item)return "Chưa có bản tải xuống";
+              const expected=parseInstallerFeed(repo,arch,{
+                notes:"AutoFlow "+item.version,
+                version:formatReleaseVersion(item.version.slice(0,10),Number(item.version.slice(11)||0)).semver,
+                platforms:{[platforms[arch]]:{url:item.url.replace(/\.dmg$/,".app.tar.gz")}}
+              });
+              if(expected.url!==item.url||!Number.isSafeInteger(item.size)||item.size<=0)throw new Error("Invalid installer entry");
+              return "**[⬇ Tải bản .dmg]("+item.url+")**";
+            };
+            const version=arch=>entries[arch]?"Phiên bản "+entries[arch].version:"Chưa phát hành";
+            const size=arch=>entries[arch]?(entries[arch].size/1048576).toFixed(1)+" MiB":"—";
+            return [
+              "# AutoFlow",
+              "",
+              "Trang tải xuống chính thức dành cho macOS.",
+              "",
+              "## Tải AutoFlow",
+              "",
+              "| Apple Silicon | Intel |",
+              "| :---: | :---: |",
+              "| Chip Apple M-series | Bộ xử lý Intel |",
+              "| "+version("arm64")+" | "+version("x86_64")+" |",
+              "| "+size("arm64")+" | "+size("x86_64")+" |",
+              "| "+cell("arm64")+" | "+cell("x86_64")+" |",
+              "",
+              "> Không biết máy dùng chip nào? Mở menu Apple  → Giới thiệu về máy Mac này (About This Mac), xem mục Chip hoặc Processor.",
+              "",
+              "## Cài đặt",
+              "",
+              "1. Tải file `.dmg` phù hợp với máy Mac của bạn.",
+              "2. Mở file và kéo AutoFlow vào thư mục Applications (Ứng dụng).",
+              "3. Mở AutoFlow và kích hoạt bằng key bản quyền.",
+              "",
+              "**Yêu cầu:** macOS 14 trở lên. Bản quyền hợp lệ là bắt buộc.",
+              "",
+              "Các bản phát hành chưa được Apple notarize có thể yêu cầu xác nhận mở ứng dụng trong macOS. Không tắt Gatekeeper trên toàn hệ thống.",
+              "",
+              "## Cập nhật",
+              "",
+              "Các bản cài đặt hỗ trợ tự cập nhật sẽ kiểm tra phiên bản mới và xác minh chữ ký trước khi cài đặt. Đường dẫn tải xuống ở trên được cập nhật theo từng kiến trúc khi bản phát hành được xác minh.",
+              "",
+              "---",
+              "",
+              "Kho này chỉ chứa thông tin phân phối và cập nhật, không chứa mã nguồn ứng dụng hoặc khóa bí mật.",
+              ""
+            ].join("\n");
+          }
+          
+          
+          const repo="JustinNguyen9979/autoflow-releases";
+          const token=process.env.GH_TOKEN;
+          if(process.env.GITHUB_REPOSITORY!==repo||!token)throw Error("Unexpected download repository");
+          const apiRoot="https://api.github.com/repos/"+repo;
+          async function api(path,{method="GET",data,missing=false,conflict=false}={}){
+            const response=await fetch(apiRoot+path,{
+              method,redirect:"error",signal:AbortSignal.timeout(30000),
+              headers:{authorization:"Bearer "+token,accept:"application/vnd.github+json","x-github-api-version":"2022-11-28","content-type":"application/json","user-agent":"autoflow-download-page"},
+              ...(data===undefined?{}:{body:JSON.stringify(data)})
+            });
+            if(missing&&response.status===404)return null;
+            if(conflict&&[409,422].includes(response.status))return null;
+            if(!response.ok)throw Error("GitHub API "+method+" failed: "+response.status);
+            return response.json();
+          }
+          function decode(entry){
+            if(entry?.encoding!=="base64"||typeof entry.content!=="string")throw Error("Invalid distribution file");
+            return Buffer.from(entry.content,"base64").toString("utf8");
+          }
+          async function sync(){
+            for(let attempt=0;attempt<5;attempt++){
+              // Pin all reads to one branch snapshot. Update only README; never mutate
+              // release assets, feeds or signing fingerprints.
+              const ref=await api("/git/ref/heads/main");
+              const head=ref.object.sha;
+              if(!/^[a-f0-9]{40}$/.test(head))throw Error("Unexpected branch head");
+              const commit=await api("/git/commits/"+head);
+              const previous=await api("/contents/README.md?ref="+head,{missing:true});
+              const entries={};
+              for(const arch of ["arm64","x86_64"]){
+                const feed=await api("/contents/macos-"+arch+"/latest.json?ref="+head,{missing:true});
+                if(!feed){entries[arch]=null;continue;}
+                const candidate=parseInstallerFeed(repo,arch,JSON.parse(decode(feed)));
+                const published=await api("/releases/tags/"+candidate.tag,{missing:true});
+                const item=verifiedInstaller(candidate,published);
+                if(!item)throw Error("Published feed has no matching uploaded DMG: "+arch);
+                entries[arch]=item;
+              }
+              const page=renderDownloadPage(repo,entries);
+              if((await api("/git/ref/heads/main")).object.sha!==head)continue;
+              if(previous&&decode(previous)===page){console.log("Download page is current.");return;}
+              const tree=await api("/git/trees",{method:"POST",data:{base_tree:commit.tree.sha,tree:[{path:"README.md",mode:"100644",type:"blob",content:page}]}});
+              const next=await api("/git/commits",{method:"POST",data:{message:"Sync latest AutoFlow DMG download links",tree:tree.sha,parents:[head]}});
+              // A non-fast-forward update is refused if the other architecture or
+              // publisher changed main since this snapshot. Read both feeds again.
+              const updated=await api("/git/refs/heads/main",{method:"PATCH",data:{sha:next.sha,force:false},conflict:true});
+              if(updated){console.log("Download page synchronized.");return;}
+            }
+            throw Error("Download page changed concurrently; retry on next sync");
+          }
+          await sync().catch(error=>{console.error(error.message);process.exitCode=1;});
+          NODE
