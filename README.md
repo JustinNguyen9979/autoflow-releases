@@ -1,20 +1,32 @@
-# AutoFlow Releases
+# AutoFlow
 
-Official download and automatic-update channel for AutoFlow on macOS.
+Trang tải xuống chính thức dành cho macOS.
 
-## Download
+## Tải AutoFlow
 
-Visit [Releases](https://github.com/JustinNguyen9979/autoflow-releases/releases) and download the `.dmg` for your Mac architecture (Apple Silicon: `arm64`; Intel: `x86_64`, when available). Only architectures with published releases are supported by this channel. Move AutoFlow to Applications before opening it. An active AutoFlow license is required.
+| Apple Silicon | Intel |
+| :---: | :---: |
+| Chip Apple M-series | Bộ xử lý Intel |
+| Phiên bản 2026.12.10 | Phiên bản 2026.12.10 |
+| 8.9 MiB | 9.6 MiB |
+| **[⬇ Tải bản .dmg](https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-arm64-2026.12.10/AutoFlow-2026.12.10-macos-arm64.dmg)** | **[⬇ Tải bản .dmg](https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-x86_64-2026.12.10/AutoFlow-2026.12.10-macos-x86_64.dmg)** |
 
-## Updates
+> Không biết máy dùng chip nào? Mở menu Apple  → Giới thiệu về máy Mac này (About This Mac), xem mục Chip hoặc Processor.
 
-Updater-enabled installations automatically check for newer releases and verify the Tauri signature before installation. macOS ad-hoc releases are not Apple-notarized; macOS may request explicit user approval to open the app. Do not disable Gatekeeper globally.
+## Cài đặt
 
-Release assets:
+1. Tải file `.dmg` phù hợp với máy Mac của bạn.
+2. Mở file và kéo AutoFlow vào thư mục Applications (Ứng dụng).
+3. Mở AutoFlow và kích hoạt bằng key bản quyền.
 
-- `.dmg`: installer for manual installation
-- `.app.tar.gz`: in-app update package
-- `.app.tar.gz.sig`: cryptographic updater signature
-- `SHA256SUMS`: file checksums
+**Yêu cầu:** macOS 14 trở lên. Bản quyền hợp lệ là bắt buộc.
 
-The architecture-specific `latest.json` manifests are published only after verified release assets are available. This repository contains distribution files, not AutoFlow source code or private signing credentials.
+Các bản phát hành chưa được Apple notarize có thể yêu cầu xác nhận mở ứng dụng trong macOS. Không tắt Gatekeeper trên toàn hệ thống.
+
+## Cập nhật
+
+Các bản cài đặt hỗ trợ tự cập nhật sẽ kiểm tra phiên bản mới và xác minh chữ ký trước khi cài đặt. Đường dẫn tải xuống ở trên được cập nhật theo từng kiến trúc khi bản phát hành được xác minh.
+
+---
+
+Kho này chỉ chứa thông tin phân phối và cập nhật, không chứa mã nguồn ứng dụng hoặc khóa bí mật.
