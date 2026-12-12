@@ -7,9 +7,9 @@ Trang tải xuống chính thức dành cho macOS.
 | Apple Silicon | Intel |
 | :---: | :---: |
 | Chip Apple M-series | Bộ xử lý Intel |
-| Phiên bản 2026.12.10-04 | Phiên bản 2026.12.12 |
-| 8.9 MiB | 9.9 MiB |
-| **[⬇ Tải bản .dmg](https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-arm64-2026.12.10-04/AutoFlow-2026.12.10-04-macos-arm64.dmg)** | **[⬇ Tải bản .dmg](https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-x86_64-2026.12.12/AutoFlow-2026.12.12-macos-x86_64.dmg)** |
+| Phiên bản 2026.12.12 | Phiên bản 2026.12.12 |
+| 9.1 MiB | 9.9 MiB |
+| **[⬇ Tải bản .dmg](https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-arm64-2026.12.12/AutoFlow-2026.12.12-macos-arm64.dmg)** | **[⬇ Tải bản .dmg](https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-x86_64-2026.12.12/AutoFlow-2026.12.12-macos-x86_64.dmg)** |
 
 > Không biết máy dùng chip nào? Mở menu Apple  → Giới thiệu về máy Mac này (About This Mac), xem mục Chip hoặc Processor.
 
