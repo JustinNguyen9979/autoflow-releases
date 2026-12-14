@@ -1,11 +1,11 @@
 {
-  "version": "2026.12.13003",
-  "notes": "AutoFlow 2026.12.13-03",
-  "pub_date": "2026-12-13T15:31:14.569Z",
+  "version": "2026.12.14000",
+  "notes": "AutoFlow 2026.12.14",
+  "pub_date": "2026-12-14T05:38:08.628Z",
   "platforms": {
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbE1PMTlmYm5pOWtLUkUvZUdOOTBPT0dGdWZNblVKY2RpUkV6WVNuRDZTNm9JYWRQQlBtNDZWeEFxTzRpM2I1NlZvVzF2OUl3V01MUWk1OGRPZUlXK2szUUVnWlI4TlFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTc1ODY3CWZpbGU6QXV0b0Zsb3cuYXBwLnRhci5negl2ZXJzaW9uOjIwMjYuMTIuMTMwMDMKR0JVcktKbVExdVZNaEFoalVsYUZGeUVHeHNNS1FiRTB3R2lGdFR0bUhsVlRTVENGTy9qeGtkMUVybXpHRmJMam9JSXFTRWNvS1VGOVVJcVJySzR0REE9PQo=",
-      "url": "https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-x86_64-2026.12.13-03/AutoFlow-2026.12.13-03-macos-x86_64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbE1PMTlmYm5pOWlmZlZGNkI1aDlDdzhvTnF6U0pyenpzZmIzRWZCaHJtYTNrVWNiVmEzUGJ3OHB2Wk5xL0hvbXIzN1FmTWJheUFuVnlDZER0bnBQYjZVUlNDU3lZRWdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjI2NjgxCWZpbGU6QXV0b0Zsb3cuYXBwLnRhci5negl2ZXJzaW9uOjIwMjYuMTIuMTQwMDAKOTQ4c1NwaUdSMHQvN25wV1R5WjByak4zcUtGeklIVkZ0VXBxVCs3cHBnK3FER2xBL0JzbWE1Q3ljcWRxYXJqOHpQME9RR2FONmRGMXFCdnZHTHhCQkE9PQo=",
+      "url": "https://github.com/JustinNguyen9979/autoflow-releases/releases/download/macos-x86_64-2026.12.14/AutoFlow-2026.12.14-macos-x86_64.app.tar.gz"
     }
   }
 }
